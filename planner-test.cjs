@@ -9,6 +9,7 @@ function boot(search = '', saved = null) {
     return {
       textContent: '', value: '', dataset: {}, attrs: {}, style: {}, children: [],
       classList: { add() {}, remove() {}, toggle() {} },
+      querySelector() { return null; }, getBoundingClientRect() { return {}; },
       setAttribute(k, v) { this.attrs[k] = v; },
       removeAttribute(k) { delete this.attrs[k]; },
       append(...items) { this.children.push(...items); },
@@ -21,12 +22,12 @@ function boot(search = '', saved = null) {
   }
   const doc = {
     body: node(), getElementById: id => els[id] ??= node(), createElement: node,
-    createElementNS: node, querySelectorAll: () => [], addEventListener() {}, dispatchEvent() {}
+    createElementNS: node, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, dispatchEvent() {}
   };
   const ctx = vm.createContext({
     Date, Intl, URLSearchParams, location: { search }, document: doc,
     localStorage: { getItem: () => saved, setItem(k, v) { saved = v; } },
-    sessionStorage: { getItem: () => '1' }, window: { addEventListener() {} },
+    matchMedia: () => ({ matches: true }), window: { addEventListener() {} },
     MutationObserver: class { observe() {} }, CustomEvent: class {},
     crypto: { randomUUID: () => 'test-id' },
     setTimeout: f => timers.push(f), setInterval() {}, clearTimeout() {}

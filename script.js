@@ -212,7 +212,20 @@ new MutationObserver(()=>{
 $('skip-journey').onclick=closeJourney;$('finish-journey').onclick=closeJourney;
 $('journey').addEventListener('cancel',e=>{e.preventDefault();closeJourney();});
 $('replay-intro').onclick=()=>showJourney(null);
-try{if(!sessionStorage.getItem('one-step-intro-seen')){sessionStorage.setItem('one-step-intro-seen','1');showJourney(null);}}catch(e){/* Replay remains available if session storage is blocked. */}
+// A background tab should start the opening when the visitor can see it.
+let openingPending = true;
+function playOpeningWhenVisible(){
+ if(!openingPending || document.hidden)return;
+ openingPending = false;
+ const activeDialog = document.querySelector('dialog[open]');
+ if(!activeDialog || activeDialog.classList.contains('journey-intro'))showJourney(null);
+}
+document.addEventListener('visibilitychange',playOpeningWhenVisible);
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)openingPending = true;
+ playOpeningWhenVisible();
+});
+playOpeningWhenVisible();
 
 document.querySelectorAll('[data-motion-preview]').forEach(button=>button.onclick=()=>showJourney({title:'여정 미리보기',difficulty:button.dataset.motionPreview,preview:true}));
 

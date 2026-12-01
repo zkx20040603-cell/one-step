@@ -37,7 +37,18 @@
   if(!navigator.geolocation){byId('weather-status').textContent='이 브라우저는 위치 조회를 지원하지 않아요. 시연 모드를 이용해 주세요.';return;}
   if(fetching||byId('use-location').disabled)return;
   byId('use-location').disabled=true;byId('weather-status').textContent='위치 권한을 허용하면 현재 날씨를 연결합니다…';
-  navigator.geolocation.getCurrentPosition(position=>{coords={lat:Math.round(position.coords.latitude*100)/100,lon:Math.round(position.coords.longitude*100)/100};updateWeather();},error=>{byId('use-location').disabled=false;byId('weather-status').textContent=error.code===1?'위치 권한이 허용되지 않았어요. 브라우저 설정에서 허용 후 다시 연결하거나 시연 모드를 이용해 주세요.':'위치를 확인하지 못했어요. 다시 시도하거나 시연 모드를 선택해 주세요.';},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+  navigator.geolocation.getCurrentPosition(position=>{
+   coords={lat:Math.round(position.coords.latitude*100)/100,lon:Math.round(position.coords.longitude*100)/100};
+   updateWeather();
+  },error=>{
+   byId('use-location').disabled=false;
+   const messages={
+    1:'위치 사용이 차단되어 있어요. 브라우저의 사이트 설정에서 위치를 허용한 뒤 다시 연결해 주세요.',
+    2:'기기에서 현재 위치를 찾지 못했어요. 기기의 위치 서비스가 켜져 있는지 확인한 뒤 다시 연결해 주세요.',
+    3:'위치 확인 시간이 초과됐어요. 위치 사용을 허용했는지 확인하고 다시 연결해 주세요.'
+   };
+   byId('weather-status').textContent=messages[error.code]||'현재 위치를 확인하지 못했어요. 다시 연결하거나 풍경을 선택해 주세요.';
+  },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
  }
  byId('use-location').onclick=connectLocation;
  // Reuse a previously granted permission on the opening screen. A first-time
