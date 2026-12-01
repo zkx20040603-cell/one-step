@@ -1,0 +1,8 @@
+Hiker v1 by tevy, https://tevy.dev/models/hiker
+Source asset: https://tevy.dev/models/hiker/v1/lod0.glb
+Downloaded 2026-12-01.
+Author publishes this asset under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+Embedded glTF copyright: CC0 1.0, https://tevy.dev
+Original clothing, mesh, rig and idle/walk/look_around/wave animations retained.
+ONE STEP adds scene placement, climbing retargeting, rope and tool props.

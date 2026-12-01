@@ -1,0 +1,79 @@
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#112b2c;color:#f4f0dd;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans',sans-serif}main{width:min(1460px,100%);margin:auto;padding:0 28px 20px}header{height:76px;display:flex;align-items:center;gap:24px}header p{font-size:14px;color:#afc2b8;margin:0;flex:1}.brand{font-weight:650;color:inherit;text-decoration:none;font-size:22px;letter-spacing:.1em}.brand span{font-size:12px;letter-spacing:.18em;margin-left:10px}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #a9bdb15e;background:#d4ddca10;border-radius:7px;padding:9px 15px;transition:background .2s}button:hover{background:#d4ddca25}button:focus-visible{outline:3px solid #edc082;outline-offset:3px}.stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;max-height:calc(100dvh - 195px);min-height:380px;border:1px solid #e0e2bf45;border-radius:14px;background:#acbbad;box-shadow:0 20px 55px #06171940}.sky{position:absolute;inset:0;background:linear-gradient(#b7c5bb,#d5d5bd 55%,#6c8984)}.mountains,.midrange{position:absolute;inset:-7%;background:url('assets/mountains-cinematic.png') center 48%/cover;filter:saturate(.95) contrast(.98);will-change:transform}.midrange{inset:24% -7% -8%;background-position:50% 82%;opacity:.16;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 80%)}.haze{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 35% 69%,#e2e9df88,transparent 47%),radial-gradient(ellipse at 80% 61%,#f3edcf77,transparent 38%);filter:blur(18px);will-change:transform}.haze-back{opacity:.55}.haze-front{top:40%;opacity:.35}.grain{position:absolute;inset:0;opacity:.025;background-image:url('assets/granite.png');background-size:650px;mix-blend-mode:soft-light;pointer-events:none}.terrain,.rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.terrain{filter:drop-shadow(0 -2px 5px #dedcc336)}.cliff{display:none}.rope{display:none;z-index:3}.hero{position:absolute;width:clamp(110px,18%,265px);aspect-ratio:3/4;transform:translateX(-50%);filter:drop-shadow(2px 3px 2px #1c30263d);z-index:4;will-change:left,bottom,transform}.hero canvas{display:block;width:100%;height:100%}.hero-shadow{position:absolute;z-index:3;width:10%;height:1.5%;background:#24362e55;border-radius:50%;filter:blur(4px);transform:translate(-50%,40%)}.foreground{position:absolute;inset:84% -3% -8%;background:linear-gradient(140deg,#243f33b3,#163c3544);clip-path:polygon(0 35%,10% 26%,20% 40%,35% 27%,50% 34%,70% 22%,82% 30%,100% 9%,100% 100%,0 100%);pointer-events:none;z-index:5}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#183a395e,transparent 57%),linear-gradient(0deg,#102c33b3,transparent 35%);pointer-events:none;z-index:6}.scene-mark{position:absolute;top:25px;left:30px;z-index:7;font-size:13px;letter-spacing:.12em;color:#edf1dcd6}.copy{position:absolute;left:5%;top:21%;z-index:7;pointer-events:none;max-width:42%;text-shadow:0 2px 16px #203b3955}.copy>div{font-size:11px;letter-spacing:.22em;color:#e6d6b4}.copy h1{font-family:Georgia,'AppleMyungjo',serif;font-weight:400;font-size:clamp(27px,4.3vw,60px);line-height:1.3;margin:18px 0}.copy p{font-size:clamp(14px,1.2vw,17px);color:#ecefdc;max-width:23em}.scene-bottom{position:absolute;bottom:25px;left:30px;right:30px;display:flex;justify-content:space-between;gap:18px;align-items:center;z-index:8}.scene-bottom span{font-size:13px;color:#eef0de}.scene-bottom button{font-size:14px;background:#203d3a50}.timeline{position:absolute;bottom:0;left:0;right:0;height:3px;background:#dbe4d91c;z-index:9}.timeline i{display:block;height:100%;width:0;background:#e0b677}.stage[data-mode=climb] .cliff,.stage[data-mode=climb] .rope{display:block}.stage[data-mode=climb] .ridge{opacity:.2}.stage[data-mode=climb] .hero-shadow{display:none}.stage[data-mode=climb] .hero{width:clamp(130px,20%,285px)}.stage[data-mode=rest] .copy{top:25%}.stage[data-mode=rest] .hero{width:clamp(110px,16%,235px)}nav{display:flex;gap:10px;justify-content:center;padding:18px 0 10px}nav button{min-width:115px;font-size:14px}nav [aria-pressed=true]{background:#e8dbc1;color:#203e36;border-color:#e8dbc1}.note{font-size:13px;text-align:center;color:#a9bfb5;margin:4px 0 0}@media(max-width:520px){main{padding:0 12px 18px}header{height:66px;gap:12px}header p{font-size:11px}.brand{font-size:18px}.brand span{display:none}header button{font-size:12px;padding:8px}.stage{min-height:430px;max-height:none;aspect-ratio:4/5}.copy{left:6%;top:16%;max-width:64%}.copy h1{font-size:29px}.copy p{font-size:13px}.scene-mark{top:18px;left:20px;font-size:10px}.hero{width:32%}.stage[data-mode=climb] .hero{width:36%}.stage[data-mode=rest] .hero{width:29%}.scene-bottom{left:20px;right:20px;bottom:20px}.scene-bottom span{max-width:65%;font-size:11px}.scene-bottom button{font-size:12px}nav{gap:6px;flex-wrap:wrap}nav button{min-width:0;flex:1;padding:9px 5px;font-size:12px}.note{font-size:12px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+@media(max-height:650px) and (min-width:521px){main{padding-bottom:10px}header{height:56px}.stage{min-height:260px;max-height:calc(100dvh - 152px)}nav{padding:12px 0 6px}.note{font-size:12px}.copy h1{margin:12px 0}.scene-mark{top:18px}.scene-bottom{bottom:18px}}
+
+.detail-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.detail-layer #holds{display:none}.stage[data-mode=climb] #holds{display:block}.stage[data-mode=climb] #ground-details{opacity:.15}.hold{fill:#d8d8bd;stroke:#697566;stroke-width:1.5;opacity:.44;transition:opacity .3s}.hold.active{fill:#f1d4a1;opacity:.95}.stage[data-mode=walk] .copy{max-width:36%;top:15%}.stage[data-mode=walk] .copy p{font-size:14px}.hero canvas{image-rendering:auto}.stage[data-mode=rest] .haze-front{opacity:.45}@media(max-width:520px){.stage[data-mode=walk] .copy{max-width:60%;top:10%}.stage[data-mode=walk] .copy p{font-size:12px}}
+
+/* Animated children must clip without becoming an internal scroll container. */
+.stage{overflow:clip}
+
+/* Unified painted color planes rather than engraved/photographic texture. */
+.sky{background:linear-gradient(#719da0,#c8d7ba 58%,#467a7b)}.shade{background:linear-gradient(90deg,#163f475e,transparent 57%),linear-gradient(0deg,#123d46b3,transparent 35%)}.haze-back{opacity:.42}.copy h1{letter-spacing:.025em}.hero{filter:drop-shadow(2px 3px 2px #163c3940)}
+
+.mountains{background-position:center 12%}
+
+#mountain-motion,#scenic-motion{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;visibility:hidden}
+.stage:is([data-mode=climb],[data-mode=walk]).painted-route #mountain-motion, .stage:is([data-mode=intro],[data-mode=rest]).painted-route #scenic-motion{visibility:visible}
+.stage.painted-route :is(.mountains,.midrange,.haze,.grain,.terrain,.detail-layer,.rope,.hero,.hero-shadow,.foreground){visibility:hidden}
+.stage.painted-route .shade{background:linear-gradient(90deg,#112c3c73,transparent 52%),linear-gradient(0deg,#12282c88,transparent 23%)}
+@media(max-width:520px){.stage.painted-route .copy{top:12%;max-width:68%}.stage.painted-route .copy h1{font-size:25px;margin:6px 0}.stage.painted-route .copy p{margin:5px 0}.stage.painted-route .scene-mark{top:13px}}
+
+.stage[data-mode=intro].painted-route .shade{background:linear-gradient(90deg,#132d4469,transparent 59%),linear-gradient(0deg,#112a3c66,transparent 21%)}
+.stage[data-mode=rest].painted-route .shade{background:linear-gradient(90deg,#422f405c,transparent 54%),linear-gradient(0deg,#35232d77,transparent 19%)}
+@media(max-width:520px){
+  .stage:is([data-mode=intro],[data-mode=rest]).painted-route .copy{top:auto;bottom:65px;max-width:85%;text-shadow:0 1px 7px #101b22}
+  .stage:is([data-mode=intro],[data-mode=rest]).painted-route .shade{background:linear-gradient(0deg,#152329b8,transparent 50%)}
+}
+
+.sky-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:14px auto 0;padding:12px 8px;border-top:1px solid #93aaa533;color:#cfdbd5;font-size:13px}
+.sky-controls time{font-variant-numeric:tabular-nums}
+.sky-controls button,.sky-controls select{font:inherit;color:#eef0dd;background:#203637;border:1px solid #78979175;border-radius:6px;padding:6px 10px}
+.sky-controls p{width:100%;text-align:center;margin:0;color:#afc2b8}
+.summit-atmosphere{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+body[data-weather=cloudy] .summit-atmosphere,body[data-weather=rain] .summit-atmosphere{background:linear-gradient(#66798766,transparent 60%)}
+body[data-weather=snow] .summit-atmosphere{background:linear-gradient(#aec0cb52,transparent 74%)}
+.celestial{display:none;position:absolute;left:42%;top:8%;width:clamp(12px,1.6vw,23px);aspect-ratio:1;border-radius:50%}
+body[data-weather=clear] .celestial{display:block;background:#fff2d3;box-shadow:0 0 13px 5px #f9dc9d66}
+body[data-weather=clear][data-light=night] .celestial{background:#e6ebf0;box-shadow:0 0 10px 2px #ccdcf244}
+.weather-particles i{display:none;position:absolute;left:var(--x);top:0}
+body[data-weather=snow] .weather-particles i,body[data-weather=rain] .weather-particles i{display:block;animation:mountain-precip var(--speed) linear var(--delay) infinite}
+body[data-weather=snow] .weather-particles i{width:4px;height:4px;border-radius:50%;background:#eff5f2cd}
+body[data-weather=rain] .weather-particles i{width:1px;height:18px;background:#c9d9e0a8;animation-duration:calc(var(--speed) * .29)}
+.stage{container-type:size}
+@keyframes mountain-precip{from{transform:translate(8px,-20px) rotate(9deg)}to{transform:translate(-32px,calc(100cqh + 20px)) rotate(9deg)}}
+body:has(#pause[aria-pressed=true]) .weather-particles i{animation-play-state:paused}
+
+#scenic-motion{visibility:visible}
+.stage{background:#263842}
+.stage .shade{background:linear-gradient(90deg,#13243085,transparent 58%),linear-gradient(0deg,#14282d85,transparent 24%)}
+.weather-particles{position:absolute;inset:0;mask-image:radial-gradient(circle at var(--face-x,74%) var(--face-y,22%),transparent var(--face-clear,24px),#000 calc(var(--face-clear,24px) * 2))}
+body[data-weather=snow] .weather-particles i{width:2px;height:2px;opacity:.65}
+body[data-weather=snow] .weather-particles i:nth-child(even){display:none}
+body[data-weather=snow][data-light=night] .summit-atmosphere{background:none}
+body[data-light=day]:is([data-weather=cloudy],[data-weather=rain],[data-weather=snow]) #scenic-motion{filter:saturate(.87) brightness(.91)}
+@media(max-width:520px){
+  .stage .copy,.stage[data-mode] .copy{top:auto;bottom:60px;max-width:75%;text-shadow:0 1px 7px #101b22}
+  .stage .shade{background:linear-gradient(0deg,#152329b8,transparent 50%)}
+}
+
+@media(max-width:750px){header p{display:none}header .brand{margin-right:auto}nav{flex-wrap:wrap}nav button{min-width:0}}
+
+.stage[data-mode=setback].show-setback-art{background:#243643 url('assets/setback-day.webp') 73% center/cover no-repeat}
+body[data-light=night] .stage[data-mode=setback].show-setback-art{background-image:url('assets/setback-night.webp')}
+
+body[data-weather=cloudy] .stage[data-mode=intro] .weather-particles i:nth-child(3n){
+ display:block;width:1px;height:8px;background:#dce7ed80;animation:mountain-precip 1.7s linear var(--delay) infinite;
+}
+body:is([data-weather=cloudy],[data-weather=rain]) .stage[data-mode=intro] .summit-atmosphere{
+ background:radial-gradient(ellipse 78% 52% at 28% 0%,#83939e99,transparent 86%),linear-gradient(#72838d70,transparent 55%);
+}
+body[data-weather=snow] .stage[data-mode=intro] .summit-atmosphere{background:linear-gradient(#b4c8d560,transparent 65%)}
+body[data-light=day][data-weather=clear] .stage[data-mode=intro] .summit-atmosphere::after{
+ content:"";position:absolute;left:30%;top:10%;width:clamp(11px,1.45vw,19px);aspect-ratio:1;border-radius:50%;
+ box-shadow:inset -4px -1px 1px #f0f5f4;opacity:.57;
+}
+body:has(#pause[aria-pressed=true]) .stage[data-mode=intro] .weather-particles i{animation-play-state:paused}
+
+html.task-feedback,html.task-feedback body,html.task-feedback main{width:100%;height:100%;padding:0;margin:0;max-width:none;background:transparent;overflow:hidden}
+.task-feedback main>:not(.stage),.task-feedback .stage :is(.copy,.scene-mark,.scene-bottom,.timeline,.summit-atmosphere,.shade){display:none}
+.task-feedback .stage{inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}

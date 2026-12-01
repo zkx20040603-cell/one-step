@@ -1,0 +1,1 @@
+The mountain and climber illustrations were generated for ONE STEP. The walking animation uses pose references from Hiker v1 by tevy (CC0 1.0). [Hiker](https://tevy.dev/models/hiker) · [License record](assets/character/hiker/LICENSE.txt)
