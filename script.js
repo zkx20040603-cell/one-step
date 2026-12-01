@@ -216,8 +216,42 @@ try{if(!sessionStorage.getItem('one-step-intro-seen')){sessionStorage.setItem('o
 
 document.querySelectorAll('[data-motion-preview]').forEach(button=>button.onclick=()=>showJourney({title:'여정 미리보기',difficulty:button.dataset.motionPreview,preview:true}));
 
+const weeklySayings = [
+  ['유지경성', '有志竟成', '뜻을 세웠다면 오늘 할 수 있는 한 가지부터 시작해 보세요.'],
+  ['적토성산', '積土成山', '흙이 쌓여 산이 되듯, 오늘 해낸 작은 일도 차곡차곡 쌓여요.'],
+  ['초지일관', '初志一貫', '마음이 흔들리는 날에는 처음 시작한 이유를 떠올려 보세요.'],
+  ['우공이산', '愚公移山', '큰 산도 조금씩 옮길 수 있어요. 오늘은 눈앞의 한 걸음이면 돼요.'],
+  ['일취월장', '日就月將', '어제보다 조금 쉬워진 일이 있나요? 그만큼 자란 거예요.'],
+  ['마부작침', '磨斧作針', '도끼를 갈아 바늘을 만들듯, 작은 연습을 꾸준히 이어 가요.'],
+  ['대기만성', '大器晩成', '큰 그릇을 만드는 데는 시간이 걸려요. 내 속도로 가도 괜찮아요.'],
+  ['절차탁마', '切磋琢磨', '옥을 다듬듯, 이번 주에는 한 가지를 골라 차근차근 익혀 보세요.']
+];
+
+function sayingForWeek(date) {
+  // Project local calendar dates onto UTC so daylight saving never shortens a week.
+  const localDay = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const firstMonday = Date.UTC(2026, 10, 30);
+  const week = Math.floor((localDay - firstMonday) / (7 * 86400000));
+  return weeklySayings[((week % weeklySayings.length) + weeklySayings.length) % weeklySayings.length];
+}
+function renderWeeklySaying(date) {
+  const term = document.getElementById('weekly-term');
+  if (!term) return;
+  const [word, hanja, message] = sayingForWeek(date);
+  term.textContent = word;
+  document.getElementById('weekly-hanja').textContent = hanja;
+  document.getElementById('weekly-message').textContent = message;
+}
+
 // Refresh the selected day even when a tab remains open across midnight.
 let renderedDay=localDate(new Date());
-function refreshDay(){const day=localDate(new Date());if(storageReady&&day!==renderedDay){renderedDay=day;render();}}
+renderWeeklySaying(new Date());
+function refreshDay(){
+ const now=new Date(), day=localDate(now);
+ if(day===renderedDay)return;
+ renderedDay=day;
+ renderWeeklySaying(now);
+ if(storageReady)render();
+}
 setInterval(refreshDay,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay();});
