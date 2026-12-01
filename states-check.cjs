@@ -1,6 +1,5 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const source=fs.readFileSync(require('path').join(__dirname,'script.js'),'utf8');
-function boot(search='',saved=null){const els={},timers=[];const node=()=>({textContent:'',value:'',dataset:{},attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},append(...v){this.children.push(...v)},replaceChildren(){this.children=[]},addEventListener(k,v){this[k]=v},focus(){this.focused=true},showModal(){},close(){}});const ctx={Date,Intl,console,URLSearchParams,location:{search},document:{getElementById:id=>els[id]??=node(),createElement:node,querySelectorAll:()=>[]},localStorage:{getItem:()=>saved,setItem(k,v){saved=v}},window:{addEventListener(){}},crypto:{randomUUID:()=> 'test-id'},setTimeout:f=>timers.push(f)};vm.createContext(ctx);vm.runInContext(source,ctx);return {els,ctx,timers,run:s=>vm.runInContext(s,ctx)};}
+const assert = require('node:assert');
+const boot = require('./planner-test.cjs');
 let b=boot('?sim=error');assert(b.els['storage-error'].textContent.includes('읽지 못했습니다'));assert(b.els['new-task'].disabled);b.els.retry.onclick();assert(!b.els['new-task'].disabled);assert.equal(b.els.retry.hidden,true);
 b=boot('?sim=slow');assert.equal(b.els['task-list'].attrs['aria-busy'],'true');b.timers[0]();assert.equal(b.els['task-list'].attrs['aria-busy'],'false');
 b=boot();b.run('openEditor()');b.els.title.value='   ';b.els.due.value='2026-10-21';b.els['task-form'].submit({preventDefault(){}});assert.equal(b.els.title.attrs['aria-invalid'],'true');assert(b.els.title.focused);assert.equal(b.run('tasks.length'),0);
